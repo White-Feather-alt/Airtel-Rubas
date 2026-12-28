@@ -18,7 +18,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -27,18 +26,16 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
 
-    /* Sticky Header (Single Top Header Only) */
-    header.site-header {
+    /* Sticky Header */
+    header {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: var(--white);
       border-bottom: 2px solid var(--red);
       box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      flex-shrink: 0;
     }
     .nav-wrap {
       max-width: 1160px;
@@ -91,11 +88,8 @@
     }
 
     /* Main Views */
-    main.site-main {
-      flex: 1 0 auto;
-      width: 100%;
-    }
-    .view { display: none; width: 100%; }
+    main { flex: 1; }
+    .view { display: none; }
     .view.active { display: block; }
 
     /* Hero Section */
@@ -138,18 +132,16 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 32px;
-      align-items: stretch;
+      align-items: center;
     }
     .features-img {
       width: 100%;
-      height: 100%;
-      min-height: 280px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       object-fit: cover;
-      max-height: 420px;
+      max-height: 360px;
     }
-    .feature-list { display: grid; gap: 16px; align-content: center; }
+    .feature-list { display: grid; gap: 16px; }
     .feature-card {
       background: var(--white);
       padding: 20px;
@@ -163,16 +155,12 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
-      align-items: stretch;
     }
     .t-card {
       background: var(--white);
       padding: 24px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
     .t-card p { font-style: italic; margin-bottom: 12px; color: #333; }
     .t-card strong { color: var(--red); }
@@ -185,7 +173,6 @@
       padding: 32px 24px;
       box-shadow: var(--shadow);
       border-top: 4px solid var(--red);
-      width: 100%;
     }
     .step-logo { display: block; height: 54px; margin: 0 auto 18px; object-fit: contain; }
     .card h2 { text-align: center; margin-bottom: 8px; color: var(--red); }
@@ -204,7 +191,7 @@
       transition: border 0.2s;
     }
     .field input:focus, .field select:focus { border-color: var(--red); }
-    .phone-wrap { display: flex; align-items: stretch; }
+    .phone-wrap { display: flex; }
     .phone-prefix {
       background: #f3f4f6;
       border: 1.5px solid var(--border);
@@ -213,12 +200,10 @@
       padding: 12px 14px;
       font-weight: 700;
       color: var(--red);
-      min-width: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-width: 74px;
+      text-align: center;
     }
-    .phone-wrap input { border-radius: 0 10px 10px 0; flex: 1; min-width: 0; }
+    .phone-wrap input { border-radius: 0 10px 10px 0; }
     .hint { font-size: 0.82rem; color: var(--muted); margin-top: 5px; }
 
     /* Slider & Duration */
@@ -303,7 +288,6 @@
     .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
       padding-bottom: 10px;
       border-bottom: 1px dashed var(--border);
@@ -315,18 +299,15 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.9rem;
-      flex-shrink: 0;
     }
 
     /* Footer */
-    footer.site-footer {
+    footer {
       background: #1a1a1a;
       color: #d1d5db;
       text-align: center;
       padding: 28px 20px;
       font-size: 0.9rem;
-      flex-shrink: 0;
-      width: 100%;
     }
 
     /* Modals */
@@ -393,27 +374,25 @@
 
     @media (max-width: 520px) {
       .duration-grid { grid-template-columns: repeat(3, 1fr); }
-      .code-boxes { gap: 8px; }
       .code-boxes input { width: 48px; height: 54px; font-size: 1.35rem; }
       .lang-options { grid-template-columns: 1fr; }
-      .calc-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <!-- PERSISTENT STICKY HEADER -->
-  <header class="site-header">
+  <header>
     <div class="nav-wrap">
       <a class="brand" onclick="showView('home')">
         <img src="new-airtel.png" alt="AIRTEL LOANS" onerror="this.style.display='none'" />
         <span>AIRTEL LOANS</span>
       </a>
       <nav>
-        <button type="button" class="nav-btn" onclick="showView('home')" data-i18n="navHome">Home</button>
+        <button class="nav-btn" onclick="showView('home')" data-i18n="navHome">Home</button>
         <a href="#features" onclick="showView('home')" data-i18n="navFeatures">Features</a>
         <a href="#testimonials" onclick="showView('home')" data-i18n="navTestimonials">Testimonials</a>
-        <button type="button" class="nav-btn" onclick="goToActiveOrStart()" data-i18n="navApply">Apply Now</button>
+        <button class="nav-btn" onclick="goToActiveOrStart()" data-i18n="navApply">Apply Now</button>
         <select class="select-pill" id="headerCountry" onchange="setCountry(this.value)">
           <option value="" data-i18n="selectCountryOpt">-- Country --</option>
           <option value="ZM">Zambia</option>
@@ -433,14 +412,14 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main>
     <!-- HOME VIEW -->
     <section id="view-home" class="view active">
       <div class="hero">
         <div class="hero-inner">
           <h1 data-i18n="heroTitle">Fast & Reliable Loans with Airtel</h1>
           <p data-i18n="heroSub">Borrow the equivalent of $50 up to $10,000 directly to your Airtel Money wallet in minutes. Flexible repayment up to 36 months.</p>
-          <button type="button" class="btn btn-white" onclick="startApplication()" data-i18n="ctaStart">Start Application</button>
+          <button class="btn btn-white" onclick="startApplication()" data-i18n="ctaStart">Start Application</button>
         </div>
       </div>
 
@@ -524,7 +503,7 @@
               <input type="text" id="city" required />
             </div>
             <div class="field">
-              <label id="lblIncomeEl" data-i18n="lblIncome">Monthly Income</label>
+              <label id="lblIncomeEl" data-i18n="lblIncome">Monthly Income ($)</label>
               <input type="number" id="monthlyIncome" inputmode="numeric" min="1" required />
             </div>
             <div class="field">
@@ -689,14 +668,14 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer>
     <p>© 2026 AIRTEL LOANS. All rights reserved.</p>
   </footer>
 
   <!-- MANDATORY LANGUAGE & COUNTRY SELECTION MODAL -->
   <div id="langModal" class="modal-overlay">
     <div class="modal-card">
-      <img src="new-airtel.png" alt="Airtel" style="height:44px;margin:0 auto 10px;display:block;" onerror="this.style.display='none'" />
+      <img src="new-airtel.png" alt="Airtel" style="height:44px;margin-bottom:10px;" onerror="this.style.display='none'" />
       <h3>Select language to continue</h3>
       <p>English / Français / Kiswahili / Luganda / Bemba</p>
       <div class="lang-options" id="modalLangOptions">
@@ -726,7 +705,7 @@
     <div class="modal-card">
       <h3 id="errorModalTitle">Error</h3>
       <p id="errorModalMsg"></p>
-      <button type="button" class="btn btn-red" onclick="closeErrorModal()" id="errorModalOk">OK</button>
+      <button class="btn btn-red" onclick="closeErrorModal()" id="errorModalOk">OK</button>
     </div>
   </div>
 
@@ -749,7 +728,7 @@
         heroTitle: "Fast & Reliable Loans with Airtel",
         heroSub: "Borrow the equivalent of $50 up to $10,000 directly to your Airtel Money wallet in minutes. Flexible repayment up to 36 months.",
         ctaStart: "Start Application",
-        featuresTitle: "Why Choose Airtel Loans?", featuresSub: "Built for speed, transparency, and convenience across supported markets.",
+        featuresTitle: "Why Choose Airtel Loans?", featuresSub: "Built for speed, transparency, and convenience.",
         feat1Title: "Instant Mobile Approval", feat1Desc: "Complete your application in under 3 minutes using your Airtel number.",
         feat2Title: "Flexible Repayment Terms", feat2Desc: "Choose from 6, 12, 18, 24, or 36 months with a clear live calculator.",
         feat3Title: "Secure Verification", feat3Desc: "Protected multi-step verification keeps your Airtel wallet safe.",
